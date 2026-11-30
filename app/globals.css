@@ -1,0 +1,550 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Base */
+  --background: #ffffff;
+  --foreground: #111827;
+
+  /* Surface */
+  --card: #ffffff;
+  --card-foreground: #111827;
+
+  /* Brand */
+  --primary: #9b1b06;
+  --primary-foreground: #ffffff;
+
+  /* Hero & navbar band #00007C */
+  --hero: #9b1b06 ;
+  --hero-foreground: #ffffff;
+  /* Hero ambient light: the soft glow at the top centre and the shade at
+     the bottom-left. Include alpha here to control their strength. */
+  /* --hero-glow: rgb(255 90 38 / 0.4);
+  --hero-shade: rgb(0 0 0 / 0.4); */
+
+  /* Secondary */
+  --secondary: #f3f4f6;
+  --secondary-foreground: #111827;
+
+  /* Accent */
+  --accent: #e5e7eb;
+  --accent-foreground: #111827;
+
+  /* Muted */
+  --muted: #f5f5f5;
+  --muted-foreground: #6b7280;
+
+  /* Form */
+  --input: #e5e7eb;
+  --border: #e5e7eb;
+  --ring: #f68622;
+
+  /* Status */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Utility */
+  --reverse: #000000;
+
+  /* Dither (dithercn) */
+  --dither-ink: var(--primary);
+  --dither-paper: var(--background);
+  --dither-cell: 3px;
+  --dither-color-blue: oklch(0.56 0.18 248);
+  --dither-color-purple: oklch(0.53 0.22 302);
+  --dither-color-green: oklch(0.58 0.15 152);
+  --dither-color-pink: oklch(0.58 0.21 355);
+  --dither-color-orange: oklch(0.64 0.17 52);
+  --dither-color-red: oklch(0.55 0.21 27);
+  --dither-color-grey: oklch(0.55 0 0);
+  --dither-bloom: 0.6;
+}
+
+/* Dark: warm obsidian surfaces, a deep garnet brand band and the peach
+   (#ffc9b5) accent the sections already use. Neutrals lean warm (a touch
+   of red) so they sit with the garnet instead of reading cold blue-grey. */
+.dark {
+  /* Base */
+  --background: #0d0b0a;
+  --foreground: #f4efe9;
+
+  /* Surface */
+  --card: #171312;
+  --card-foreground: #f4efe9;
+
+  /* Brand */
+  --primary: #e0553a;
+  --primary-foreground: #ffffff;
+
+  /* Hero & navbar band: deep garnet, a darker take on the light #9b1b06 */
+  --hero: #6f1a0c;
+  --hero-foreground: #ffffff;
+  /* --hero-glow: rgb(255 90 38 / 0.4);
+  --hero-shade: rgb(0 0 0 / 0.4); */
+
+  /* Secondary */
+  --secondary: #1a1615;
+  --secondary-foreground: #f4efe9;
+
+  /* Accent */
+  --accent: #26201d;
+  --accent-foreground: #f4efe9;
+
+  /* Muted */
+  --muted: #1a1615;
+  --muted-foreground: #a8a097;
+
+  /* Form */
+  --input: #2b2421;
+  --border: #2b2421;
+  --ring: #ffc9b5;
+
+  /* Status */
+  --success: #22c55e;
+  --warning: #c47c00;
+  --danger: #ef4444;
+
+  /* Utility */
+  --reverse: #ffffff;
+
+  /* Dither (dithercn) */
+  --dither-ink: var(--primary);
+  --dither-paper: var(--background);
+  --dither-cell: 3px;
+  --dither-color-blue: oklch(0.72 0.14 240);
+  --dither-color-purple: oklch(0.7 0.18 304);
+  --dither-color-green: oklch(0.78 0.17 152);
+  --dither-color-pink: oklch(0.74 0.17 354);
+  --dither-color-orange: oklch(0.79 0.15 62);
+  --dither-color-red: oklch(0.68 0.2 25);
+  --dither-color-grey: oklch(0.66 0 0);
+  --dither-bloom: 1;
+}
+
+@theme {
+  /* Typography */
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Base */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Surface */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-glow: var(--hero-glow);
+  --color-hero-shade: var(--hero-shade);
+  --color-dither-ink: var(--dither-ink);
+  --color-dither-paper: var(--dither-paper);
+  --color-dither-blue: var(--dither-color-blue);
+  --color-dither-purple: var(--dither-color-purple);
+  --color-dither-green: var(--dither-color-green);
+  --color-dither-pink: var(--dither-color-pink);
+  --color-dither-orange: var(--dither-color-orange);
+  --color-dither-red: var(--dither-color-red);
+  --color-dither-grey: var(--dither-color-grey);
+
+  /* Secondary */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* Muted */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Form */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* Utility */
+  --color-reverse: var(--reverse);
+}
+
+/* Smooth scrolling is handled by Lenis (components/site/common/SmoothScroll);
+   CSS scroll-behavior: smooth would fight it, so it is not set here. */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  view-transition-name: root;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+  will-change: scroll-position;
+}
+
+.dark body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* View Transitions: top-to-bottom theme reveal */
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 600ms ease-in-out both;
+  mix-blend-mode: normal;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* button click animation */
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.45;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: ripple 600ms linear forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar,
+.custom-scroll ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track,
+.custom-scroll ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb,
+.custom-scroll ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+.custom-scroll ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-track,
+.dark .custom-scroll ::-webkit-scrollbar-track {
+  background: #1d1d1d;
+}
+
+.dark ::-webkit-scrollbar-thumb,
+.dark .custom-scroll ::-webkit-scrollbar-thumb {
+  background: #4b4c4d;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+.dark .custom-scroll ::-webkit-scrollbar-thumb:hover {
+  background: #454646;
+}
+
+.dynamicHeight {
+  height: calc(100vh - 3.6rem);
+}
+
+/* 2 */
+
+.sideBar2::-webkit-scrollbar {
+  width: 10px;
+}
+
+.sideBar2::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+.sideBar2::-webkit-scrollbar-thumb {
+  background: #ef4444;
+  border-radius: 5px;
+}
+
+.sideBar2::-webkit-scrollbar-thumb:hover {
+  background: #dc2626;
+}
+
+.dark .sideBar2::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.dark .sideBar2::-webkit-scrollbar-thumb {
+  background: #282828;
+  border-radius: 5px;
+}
+
+.dark .sideBar2::-webkit-scrollbar-thumb:hover {
+  background: #282828;
+}
+
+.dynamicHeight {
+  height: calc(100vh - 3.6rem);
+}
+
+/* Easy use */
+.ani2 {
+  transition: all 0.2s ease-in-out !important;
+}
+
+.ani3 {
+  transition: all 0.3s ease-in-out !important;
+}
+
+.ani5 {
+  transition: all 0.5s ease-in-out !important;
+}
+
+.ani7 {
+  transition: all 0.7s ease-in-out !important;
+}
+
+/* position */
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* No scrollbar */
+.noBar::-webkit-scrollbar {
+  display: none;
+}
+
+.noBar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* select arrow  */
+.arrow {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background: white
+    url('data:image/svg+xml;utf8,<svg fill="%23000000" height="10px" width="9px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 330"><path d="M325.607,79.393c-5.857-5.857-15.355-5.858-21.213,0.001l-139.39,139.393L25.607,79.393 c-5.857-5.857-15.355-5.858-21.213,0.001c-5.858,5.858-5.858,15.355,0,21.213l150.004,150c2.813,2.813,6.628,4.393,10.606,4.393 s7.794-1.581,10.606-4.394l149.996-150C331.465,94.749,331.465,85.251,325.607,79.393z"></path></svg>')
+    no-repeat;
+  background-position: calc(100% - 10px) center;
+  border: 1px solid #ccc;
+  padding-right: 30px;
+}
+
+/* Coming soon background */
+.coming-bg {
+  position: absolute;
+  inset: -20% 0 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(0, 0, 0, 0.06), transparent 55%),
+    radial-gradient(circle at 90% 20%, rgba(0, 0, 0, 0.04), transparent 60%),
+    radial-gradient(circle at 50% 80%, rgba(0, 0, 0, 0.05), transparent 65%);
+  animation: coming-bg-drift 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.dark .coming-bg {
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(255, 255, 255, 0.06),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(255, 255, 255, 0.04),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(255, 255, 255, 0.05),
+      transparent 65%
+    );
+}
+
+@keyframes coming-bg-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coming-bg {
+    animation: none;
+  }
+}
+
+/* Not found page animation */
+.error-404 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 24px);
+  font-weight: 600;
+  font-size: clamp(100px, 30vw, 380px);
+  letter-spacing: -0.06em;
+  color: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dark .error-404 {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.error-digit {
+  display: inline-block;
+  position: relative;
+  animation: error-float 6.5s ease-in-out infinite;
+}
+
+.error-digit--two {
+  position: relative;
+}
+
+.error-diamond {
+  position: absolute;
+  top: 55%;
+  left: 55%;
+  width: clamp(14px, 3.5vw, 30px);
+  height: clamp(14px, 3.5vw, 30px);
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.error-digit--one {
+  animation-delay: 0s;
+}
+
+.error-digit--two {
+  animation-delay: 0.4s;
+}
+
+.error-digit--three {
+  animation-delay: 0.8s;
+}
+
+@keyframes error-float {
+  0%,
+  10% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  20% {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+
+  35% {
+    transform: translateY(70px);
+    opacity: 0;
+  }
+
+  55% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-digit {
+    animation: none;
+  }
+}
+
+/* Skills: signal-meter bars ripple when their row is hovered */
+@keyframes sk-bar {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  40% {
+    transform: scaleY(0.35);
+  }
+}
+
+/* Modals: backdrop fades, panel rises into place */
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+/* Navbar: mobile menu card drops in, its links follow one by one. */
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+@keyframes nav-item {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
