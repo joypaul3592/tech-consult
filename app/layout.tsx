@@ -48,22 +48,9 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  const theme = localStorage.getItem('theme') || 'system';
-                  const root = document.documentElement;
-                  
-                  if (theme === 'dark') {
-                    root.classList.add('dark');
-                  } else if (theme === 'light') {
-                    root.classList.remove('dark');
-                  } else {
-                    // system theme
-                    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    if (isDark) {
-                      root.classList.add('dark');
-                    } else {
-                      root.classList.remove('dark');
-                    }
-                  }
+                  // Light by default; dark only when the user chose it.
+                  const isDark = localStorage.getItem('theme') === 'dark';
+                  document.documentElement.classList.toggle('dark', isDark);
                 } catch (e) {}
               })();
             `,
